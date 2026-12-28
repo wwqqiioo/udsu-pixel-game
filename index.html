@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <title>Pixel</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <link rel="manifest" href="manifest.json" crossorigin="use-credentials" />
   <link rel="icon" href="icons/icon-72x72.png" sizes="72x72" type="image/png" />
   <link rel="icon" href="icons/icon-96x96.png" sizes="96x96" type="image/png" />
@@ -227,10 +227,16 @@
   </script>
   <script src="renpy-pre.js"></script>
   <script async type="text/javascript" src="renpy.js"></script>
-<button id="fs-btn" onclick="document.documentElement.requestFullscreen()" style="position:fixed; bottom:14px; right:14px; z-index:9999; padding:8px 14px; background:rgba(0,0,0,0.65); color:#fff; border:1px solid rgba(255,255,255,0.4); border-radius:8px; font-size:14px; cursor:pointer;">⛶ На весь экран</button>
+<button id="fs-btn" onclick="document.querySelector('#ContextMenu a:nth-child(4)').click()" style="position:fixed; bottom:14px; right:14px; z-index:9999; padding:8px 14px; background:rgba(0,0,0,0.65); color:#fff; border:1px solid rgba(255,255,255,0.4); border-radius:8px; font-size:14px; cursor:pointer;">⛶ На весь экран</button>
 <script>
   document.addEventListener('fullscreenchange', () => {
     document.getElementById('fs-btn').style.display = document.fullscreenElement ? 'none' : 'block';
+  });
+</script>
+<script>
+  window.addEventListener('orientationchange', () => {
+    setTimeout(() => { window.dispatchEvent(new Event('resize')); }, 300);
+    setTimeout(() => { window.dispatchEvent(new Event('resize')); }, 700);
   });
 </script>
 </body>
