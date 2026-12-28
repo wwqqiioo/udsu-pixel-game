@@ -245,13 +245,9 @@
     setTimeout(() => { window.dispatchEvent(new Event('resize')); }, 200);
   });
 
-  let lastPortrait = window.innerHeight > window.innerWidth;
-  window.addEventListener('resize', () => {
-    const nowPortrait = window.innerHeight > window.innerWidth;
-    if (nowPortrait !== lastPortrait) {
-      lastPortrait = nowPortrait;
-      location.reload();
-    }
+ window.addEventListener('orientationchange', () => {
+    setTimeout(() => { window.dispatchEvent(new Event('resize')); }, 200);
+    setTimeout(() => { window.dispatchEvent(new Event('resize')); }, 600);
   });
 </script>
 </body>
