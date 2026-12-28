@@ -227,16 +227,31 @@
   </script>
   <script src="renpy-pre.js"></script>
   <script async type="text/javascript" src="renpy.js"></script>
-<button id="fs-btn" onclick="document.querySelector('#ContextMenu a:nth-child(4)').click()" style="position:fixed; bottom:14px; right:14px; z-index:9999; padding:8px 14px; background:rgba(0,0,0,0.65); color:#fff; border:1px solid rgba(255,255,255,0.4); border-radius:8px; font-size:14px; cursor:pointer;">⛶ На весь экран</button>
+<button id="fs-btn" onclick="openRenpyFullscreen()" style="position:fixed; bottom:14px; right:14px; z-index:9999; padding:8px 14px; background:rgba(0,0,0,0.65); color:#fff; border:1px solid rgba(255,255,255,0.4); border-radius:8px; font-size:14px; cursor:pointer;">⛶ На весь экран</button>
 <script>
+  function openRenpyFullscreen() {
+    const links = document.querySelectorAll('#ContextMenu a');
+    for (let a of links) {
+      if (a.textContent.toLowerCase().includes('fullscreen')) {
+        a.click();
+        return;
+      }
+    }
+    document.documentElement.requestFullscreen();
+  }
+
   document.addEventListener('fullscreenchange', () => {
     document.getElementById('fs-btn').style.display = document.fullscreenElement ? 'none' : 'block';
+    setTimeout(() => { window.dispatchEvent(new Event('resize')); }, 200);
   });
-</script>
-<script>
-  window.addEventListener('orientationchange', () => {
-    setTimeout(() => { window.dispatchEvent(new Event('resize')); }, 300);
-    setTimeout(() => { window.dispatchEvent(new Event('resize')); }, 700);
+
+  let lastPortrait = window.innerHeight > window.innerWidth;
+  window.addEventListener('resize', () => {
+    const nowPortrait = window.innerHeight > window.innerWidth;
+    if (nowPortrait !== lastPortrait) {
+      lastPortrait = nowPortrait;
+      location.reload();
+    }
   });
 </script>
 </body>
