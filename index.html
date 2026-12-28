@@ -50,6 +50,13 @@
 
     #canvas {
       background: #000;
+      right: 0;
+      bottom: 0;
+      margin: auto;
+      width: 100vw;
+      height: 56.25vw;
+      max-height: 100dvh;
+      max-width: 177.78dvh;
     }
 
     .visible {
@@ -228,6 +235,12 @@
   </script>
   <script src="renpy-pre.js"></script>
   <script async type="text/javascript" src="renpy.js"></script>
+<button id="fs-btn" onclick="document.documentElement.requestFullscreen()" style="position:fixed; bottom:14px; right:14px; z-index:9999; padding:8px 14px; background:rgba(0,0,0,0.65); color:#fff; border:1px solid rgba(255,255,255,0.4); border-radius:8px; font-size:14px; cursor:pointer;">⛶ На весь экран</button>
+<script>
+  document.addEventListener('fullscreenchange', () => {
+    document.getElementById('fs-btn').style.display = document.fullscreenElement ? 'none' : 'block';
+  });
+</script>
 </body>
 
 </html>
