@@ -245,10 +245,16 @@
     setTimeout(() => { window.dispatchEvent(new Event('resize')); }, 200);
   });
 
- window.addEventListener('orientationchange', () => {
-    setTimeout(() => { window.dispatchEvent(new Event('resize')); }, 200);
-    setTimeout(() => { window.dispatchEvent(new Event('resize')); }, 600);
-  });
+<div id="rotate-overlay" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:#000; color:#fff; z-index:99999; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px; box-sizing:border-box; font-family:sans-serif;">
+  <div style="font-size:48px; margin-bottom:16px;">📱🔄</div>
+  <div style="font-size:20px; font-weight:bold; margin-bottom:8px;">Поверните телефон горизонтально</div>
+  <div style="font-size:15px; color:#aaa;">Так игра откроется в правильном размере и все кнопки будут нажиматься</div>
+</div>
+<style>
+  @media screen and (orientation: portrait) and (max-width: 900px) {
+    #rotate-overlay { display: flex !important; }
+  }
+</style>
 </script>
 </body>
 
