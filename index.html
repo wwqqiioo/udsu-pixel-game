@@ -227,34 +227,31 @@
   </script>
   <script src="renpy-pre.js"></script>
   <script async type="text/javascript" src="renpy.js"></script>
-<button id="fs-btn" onclick="openRenpyFullscreen()" style="position:fixed; bottom:14px; right:14px; z-index:9999; padding:8px 14px; background:rgba(0,0,0,0.65); color:#fff; border:1px solid rgba(255,255,255,0.4); border-radius:8px; font-size:14px; cursor:pointer;">⛶ На весь экран</button>
-<script>
-  function openRenpyFullscreen() {
-    const links = document.querySelectorAll('#ContextMenu a');
-    for (let a of links) {
-      if (a.textContent.toLowerCase().includes('fullscreen')) {
-        a.click();
-        return;
-      }
-    }
-    document.documentElement.requestFullscreen();
-  }
-
-  document.addEventListener('fullscreenchange', () => {
-    document.getElementById('fs-btn').style.display = document.fullscreenElement ? 'none' : 'block';
-    setTimeout(() => { window.dispatchEvent(new Event('resize')); }, 200);
-  });
+<button id="fs-btn" onclick="document.documentElement.requestFullscreen()" style="position:fixed; bottom:14px; right:14px; z-index:9999; padding:8px 14px; background:rgba(0,0,0,0.65); color:#fff; border:1px solid rgba(255,255,255,0.4); border-radius:8px; font-size:14px; cursor:pointer;">⛶ На весь экран</button>
 
 <div id="rotate-overlay" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:#000; color:#fff; z-index:99999; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px; box-sizing:border-box; font-family:sans-serif;">
   <div style="font-size:48px; margin-bottom:16px;">📱🔄</div>
   <div style="font-size:20px; font-weight:bold; margin-bottom:8px;">Поверните телефон горизонтально</div>
   <div style="font-size:15px; color:#aaa;">Так игра откроется в правильном размере и все кнопки будут нажиматься</div>
 </div>
-<style>
-  @media screen and (orientation: portrait) and (max-width: 900px) {
-    #rotate-overlay { display: flex !important; }
+
+<script>
+  function checkOrientation() {
+    const overlay = document.getElementById('rotate-overlay');
+    if (window.innerHeight > window.innerWidth) {
+      overlay.style.display = 'flex';
+    } else {
+      overlay.style.display = 'none';
+    }
   }
-</style>
+
+  window.addEventListener('load', checkOrientation);
+  window.addEventListener('resize', checkOrientation);
+
+  document.addEventListener('fullscreenchange', () => {
+    document.getElementById('fs-btn').style.display = document.fullscreenElement ? 'none' : 'block';
+    setTimeout(() => { window.dispatchEvent(new Event('resize')); }, 200);
+  });
 </script>
 </body>
 
